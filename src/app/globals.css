@@ -1,36 +1,107 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0f172a;
-  --foreground: #f8fafc;
-  --muted: #94a3b8;
+  --background: #0a0f1c;
+  --background-2: #0d1424;
+  --surface: #111827;
+  --surface-2: #0f172a;
+  --foreground: #cbd5e1;
+  --foreground-strong: #f8fafc;
+  --muted: #64748b;
   --border: #1e293b;
-  --accent: #22c55e;
+  --border-strong: #334155;
+  --accent: #10b981;
+  --accent-2: #34d399;
+  --accent-soft: rgba(16, 185, 129, 0.12);
   --accent-glow: color-mix(in srgb, var(--accent) 35%, transparent);
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -8px rgba(0, 0, 0, 0.5);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.4), 0 12px 32px -12px rgba(0, 0, 0, 0.6);
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-background-2: var(--background-2);
   --color-foreground: var(--foreground);
+  --color-foreground-strong: var(--foreground-strong);
   --color-muted: var(--muted);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
   --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-soft: var(--accent-soft);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: dark only;
   scroll-behavior: smooth;
 }
 
 body {
-  background:
-    radial-gradient(ellipse 80% 50% at 50% -10%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 60%),
-    var(--background);
+  background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.005em;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Grid sutil tipo blueprint */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, #000 30%, transparent 90%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, #000 30%, transparent 90%);
+}
+
+/* Glow verde sutil de fondo */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40rem 28rem at 80% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%),
+    radial-gradient(36rem 24rem at 10% 90%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%);
+}
+
+h1, h2, h3, h4 {
+  color: var(--foreground-strong);
+  letter-spacing: -0.025em;
+}
+
+.gradient-text {
+  background: linear-gradient(120deg, var(--foreground-strong) 0%, var(--accent-2) 50%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass {
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+}
+
+.card {
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-card);
 }
 
 @keyframes blink {
@@ -59,11 +130,12 @@ body {
 
 .caret {
   display: inline-block;
-  width: 0.08em;
-  height: 1em;
-  margin-left: 0.08em;
-  vertical-align: -0.12em;
+  width: 0.06em;
+  height: 0.95em;
+  margin-left: 0.06em;
+  vertical-align: -0.1em;
   background: var(--accent);
+  border-radius: 1px;
   box-shadow: 0 0 12px var(--accent-glow);
   animation: blink 1s step-end infinite;
 }
@@ -74,7 +146,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .caret { animation: none; }
-  .fade-up { animation: none; opacity: 1; transform: none; }
-  .status-dot { animation: none; }
+  .caret, .fade-up, .status-dot { animation: none; }
+  .fade-up { opacity: 1; transform: none; }
 }

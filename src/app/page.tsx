@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Contact } from "@/components/sections/Contact";
 
 const NAME = "Santiago Lozano";
 const ROLE = "Desarrollador Frontend";
@@ -77,13 +78,17 @@ export default function Home() {
   }, []);
 
   return (
-    <main id="inicio" className="flex min-h-dvh items-center justify-center px-6 pt-24 scroll-mt-24">
-      <section className="w-full max-w-2xl">
+    <main className="flex flex-1 flex-col">
+      <section
+        id="inicio"
+        className="flex min-h-dvh scroll-mt-24 items-center justify-center px-6 pt-24"
+      >
+       <div className="w-full max-w-2xl">
         <h1
-          className="text-4xl font-semibold tracking-tight md:text-6xl"
+          className="text-5xl font-semibold tracking-tight md:text-7xl"
           aria-label={NAME}
         >
-          <span aria-hidden="true">{typed}</span>
+          <span className="gradient-text" aria-hidden="true">{typed}</span>
           <span className="caret" aria-hidden="true" />
         </h1>
 
@@ -111,7 +116,7 @@ export default function Home() {
           {SKILLS.map((skill, idx) => (
             <li
               key={skill}
-              className="fade-up rounded-full border border-border bg-background/40 px-3 py-1 text-sm text-muted backdrop-blur-sm transition-colors duration-200 hover:border-[color:var(--accent)] hover:text-foreground"
+              className="fade-up rounded-full border border-border bg-surface px-4 py-1.5 text-sm font-medium text-foreground shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[color:var(--accent)] hover:text-[color:var(--accent)]"
               style={{ animationDelay: `${idx * 70}ms` }}
             >
               {skill}
@@ -130,14 +135,16 @@ export default function Home() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={social.name}
-              className="fade-up inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted transition-colors duration-200 hover:border-[color:var(--accent)] hover:text-[color:var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--accent)]"
+              className="fade-up inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-foreground shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[color:var(--accent)] hover:text-[color:var(--accent)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[color:var(--accent-soft)]"
               style={{ animationDelay: `${idx * 100}ms` }}
             >
               {social.icon}
             </a>
           ))}
         </div>
+       </div>
       </section>
+      <Contact />
     </main>
   );
 }
